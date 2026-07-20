@@ -1,0 +1,18 @@
+RewriteEngine On
+
+# Redireciona todas as requisições para o router.php, exceto arquivos e diretórios existentes
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ router.php [QSA,L]
+
+# Protege arquivos sensíveis
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Previne acesso direto ao banco de dados
+<Files "database.sqlite">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
